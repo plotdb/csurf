@@ -1,3 +1,12 @@
+1.11.1 / 2026-11-28
+===================
+
+  * fork of the archived `csurf` as `@plotdb/csurf`, maintained by plotdb
+  * deps: cookie@^0.7.2
+    - fix GHSA-pxg6-pf52-xh8x: cookie name, path and domain accept out of bounds characters
+  * devDependencies: csurf@1.11.0
+    - kept only so `npm audit` keeps reporting advisories filed against the original `csurf`
+
 1.11.0 / 2020-01-18
 ===================
 

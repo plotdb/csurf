@@ -1,4 +1,6 @@
-# csurf
+# @plotdb/csurf
+
+Fork of the archived [csurf](https://github.com/expressjs/csurf), maintained by plotdb for dependency fixes. API is unchanged.
 
 [![NPM Version][npm-version-image]][npm-url]
 [![NPM Downloads][npm-downloads-image]][node-url]
@@ -26,7 +28,7 @@ This is a [Node.js](https://nodejs.org/en/) module available through the
 [`npm install` command](https://docs.npmjs.com/getting-started/installing-npm-packages-locally):
 
 ```sh
-$ npm install csurf
+$ npm install @plotdb/csurf
 ```
 
 ## API
@@ -34,7 +36,7 @@ $ npm install csurf
 <!-- eslint-disable no-unused-vars -->
 
 ```js
-var csurf = require('csurf')
+var csurf = require('@plotdb/csurf')
 ```
 
 ### csurf([options])
@@ -123,7 +125,7 @@ that requires a CSRF token to post back.
 
 ```js
 var cookieParser = require('cookie-parser')
-var csrf = require('csurf')
+var csrf = require('@plotdb/csurf')
 var bodyParser = require('body-parser')
 var express = require('express')
 
@@ -238,7 +240,7 @@ do not check for a valid CSRF token.
 
 ```js
 var cookieParser = require('cookie-parser')
-var csrf = require('csurf')
+var csrf = require('@plotdb/csurf')
 var bodyParser = require('body-parser')
 var express = require('express')
 
@@ -285,7 +287,7 @@ error messages.
 ```js
 var bodyParser = require('body-parser')
 var cookieParser = require('cookie-parser')
-var csrf = require('csurf')
+var csrf = require('@plotdb/csurf')
 var express = require('express')
 
 var app = express()
