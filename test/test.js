@@ -1,4 +1,3 @@
-
 process.env.NODE_ENV = 'test'
 
 var assert = require('assert')
@@ -466,6 +465,29 @@ describe('csurf', function () {
       request(app)
         .get('/break')
         .expect(500, /misconfigured csrf/, done)
+    })
+
+    it('should not write session secret unless csrfToken() is called', function (done) {
+      var app = connect()
+      app.use(session({ keys: ['a', 'b'] }))
+      app.use(csurf())
+      app.use(function (req, res) {
+        res.end(String(req.session.csrfSecret))
+      })
+
+      request(app)
+        .get('/')
+        .expect(function (res) {
+          assert.strictEqual(res.headers['set-cookie'], undefined)
+        })
+        .expect(200, 'undefined', done)
+    })
+
+    it('should error without a session secret', function (done) {
+      request(app)
+        .post('/')
+        .set('X-CSRF-Token', 'abc-def')
+        .expect(403, done)
     })
   })
 })

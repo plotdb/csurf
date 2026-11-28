@@ -101,8 +101,9 @@ function csurf (options) {
       return token
     }
 
-    // generate & set secret
-    if (!secret) {
+    // generate & set secret (session secret is created lazily by csrfToken()
+    // so that requests not needing a token do not write to the session)
+    if (!secret && cookie) {
       secret = tokens.secretSync()
       setSecret(req, res, sessionKey, secret, cookie)
     }
@@ -246,7 +247,8 @@ function setCookie (res, name, val, options) {
   var data = Cookie.serialize(name, val, options)
 
   var prev = res.getHeader('set-cookie') || []
-  var header = Array.isArray(prev) ? prev.concat(data)
+  var header = Array.isArray(prev)
+    ? prev.concat(data)
     : [prev, data]
 
   res.setHeader('set-cookie', header)

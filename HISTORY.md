@@ -1,3 +1,14 @@
+1.12.0 / 2026-11-28
+===================
+
+  * session mode: create the secret lazily in `req.csrfToken()`
+    - requests that never call `req.csrfToken()` no longer write to the session
+    - such requests with unsafe methods still fail with 403 `EBADCSRFTOKEN`
+  * deps: http-errors@^2.0.1
+  * deps: cookie-signature@^1.2.2
+  * engines: node >= 18
+  * devDependencies: replace nyc with c8; update mocha, supertest, eslint and test helpers
+
 1.11.1 / 2026-11-28
 ===================
 
