@@ -116,6 +116,20 @@ locations, in order:
   - `req.headers['x-csrf-token']` - the `X-CSRF-Token` HTTP request header.
   - `req.headers['x-xsrf-token']` - the `X-XSRF-Token` HTTP request header.
 
+Note: accepting the token from the query string means it can end up in
+access logs, browser history and `Referer` headers. If your clients only
+send the token in the body or a header, consider restricting the lookup:
+
+<!-- eslint-disable no-undef -->
+
+```js
+app.use(csrf({
+  value: function (req) {
+    return (req.body && req.body._csrf) || req.headers['x-csrf-token']
+  }
+}))
+```
+
 ## Example
 
 ### Simple express example
